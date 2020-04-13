@@ -1,4 +1,4 @@
-# Trenz TE0802-02 の箱を開けてからHelloworldくらいまで
+# Trenz TE0802-02 の開梱からHelloworldまで
 
 ## ボード概要
 
