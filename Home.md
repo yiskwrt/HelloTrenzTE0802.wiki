@@ -122,7 +122,7 @@ see https://wiki.trenz-electronic.de/display/PD/TE0802+TRM
     $ petalinux-package --boot --fsbl zynqmp_fsbl.elf --fpga system.bit --u-boot --force
     ## images/linux/{BOOT.bin, image.ub}を使う
     ```
-* ファイル書き換えは、https://wiki.trenz-electronic.de/display/PD/TE0802+Test+Board の "u-boot"を参照
+* ファイル書き換えは、https://wiki.trenz-electronic.de/display/PD/TE0802+Test+Board#TE0802TestBoard-U-Boot を参照
 * メモ：menuconfig中でコンフィグを検索するときは、"/"を打つ
 * (ビルドをクリーンする場合)
     ```sh
@@ -130,6 +130,7 @@ see https://wiki.trenz-electronic.de/display/PD/TE0802+TRM
     $ petalinux-build -x distclean
     ## ビルド生成物はすべて消える。project-spec以下の書き換えたファイルと、menuconfigの設定は残る
     ```
+* microSDカードにimages/linux下のBOOT.binとimage.ubをコピーして、ボードの電源を入れる
 
 ### オリジナルのプロジェクトを作る
 
