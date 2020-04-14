@@ -98,13 +98,23 @@ see https://wiki.trenz-electronic.de/display/PD/TE0802+TRM
 
     $ petalinux-config -c u-boot
     ## menuconfigのスイッチ切り替え
-    ## ファイルの差しかえ
+    ##  * CONFIG_ENV_IS_NOWHERE=y
+    $ vi project-spec/meta-user/recipes-bsp/u-boot/files/platform-top.h
+    $ vi project-spec/meta-user/recipes-bsp/device-tree/files/system-user.dtsi
+    ## trenzのガイドに従ってファイルを書き換える (後述)
 
     $ petalinux-config -c kernel
     ## menuconfigのスイッチ切り替え
+    ##  * CONFIG_CPU_IDLE=n
+    ##  * CONFIG_CPU_FREQ=n
 
     $ petalinux-config -c rootfs
     ## menuconfigのスイッチ切り替え
+    ##  * CONFIG_i2c-tools=y
+    ##  * CONFIG_busybox-httpd=y
+    ##  * CONFIG_packagegroup-petalinux-utils=y
+    ##  * CONFIG_alsa-utils=y
+    ##  * CONFIG_alsa-utils-aplay=y
     
     $ petalinux-build
     ## だいぶ待つ
@@ -112,7 +122,14 @@ see https://wiki.trenz-electronic.de/display/PD/TE0802+TRM
     $ petalinux-package --boot --fsbl zynqmp_fsbl.elf --fpga system.bit --u-boot --force
     ## images/linux/{BOOT.bin, image.ub}を使う
     ```
+* ファイル書き換えは、https://wiki.trenz-electronic.de/display/PD/TE0802+Test+Board の "u-boot"を参照
 * メモ：menuconfig中でコンフィグを検索するときは、"/"を打つ
+* (ビルドをクリーンする場合)
+    ```sh
+    $ petalinux-build -x mrproper
+    $ petalinux-build -x distclean
+    ## ビルド生成物はすべて消える。project-spec以下の書き換えたファイルと、menuconfigの設定は残る
+    ```
 
 ### オリジナルのプロジェクトを作る
 
