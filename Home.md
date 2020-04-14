@@ -87,6 +87,32 @@ see https://wiki.trenz-electronic.de/display/PD/TE0802+TRM
     ```
 * 自動生成されたプロジェクトをビルドする (Run Synthesis→Run Implementation→Generate bitstream)
 * SDKプロジェクトを生成する (File→Export Hardware (include bitstream); File→Launch SDK)
+* 別のコンソールからpetalinuxプロジェクトを作成する
+    ```sh
+    $ cd test_board/vivado/test_board.sdk
+    $ petalinux-create --type project --template zynqMP --name hello0802
+    $ cd hello0802
+    $ petalinux-config --get-hw-description=../
+    ## 上記はget-hw-descriptionオプションでtest_board.sdkディレクトリを指すこと。
+    ## もしくはhdfファイルの親ディレクトリ
+
+    $ petalinux-config -c u-boot
+    ## menuconfigのスイッチ切り替え
+    ## ファイルの差しかえ
+
+    $ petalinux-config -c kernel
+    ## menuconfigのスイッチ切り替え
+
+    $ petalinux-config -c rootfs
+    ## menuconfigのスイッチ切り替え
+    
+    $ petalinux-build
+    ## だいぶ待つ
+
+    $ petalinux-package --boot --fsbl zynqmp_fsbl.elf --fpga system.bit --u-boot --force
+    ## images/linux/{BOOT.bin, image.ub}を使う
+    ```
+* メモ：menuconfig中でコンフィグを検索するときは、"/"を打つ
 
 ### オリジナルのプロジェクトを作る
 
