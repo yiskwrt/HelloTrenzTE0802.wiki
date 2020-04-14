@@ -40,6 +40,8 @@ see https://wiki.trenz-electronic.de/display/PD/TE0802+TRM
 
 ## サンプルを動かす
 
+### リファレンスデザインのバイナリを動かす
+
 * 新品のmicro SDカードを用意する
 * プレビルト入りリファレンスデザインから、トップディレクトリに以下のものを置く
     * BOOT.bin: test_board/prebuilt/boot_images/2cg_i1gb/u-boot/BOOT.bin
@@ -50,13 +52,41 @@ see https://wiki.trenz-electronic.de/display/PD/TE0802+TRM
     * USB UARTにu-bootとLinuxのコンソールが出る。
     * ※ USB UARTは、FTDIチップの電源をボードから取っているため、電源を切るとUSB UARTも消えてしまう。ターミナルエミュレータが自動再接続するように設定する必要がある。Windowsならteraterm推奨。
 
-### リファレンスデザインのバイナリを動かす
+### リファレンスデザインをリビルドして動かす(Vivado 2018.3)
 
-T.B.D
+* 環境の準備
+    * ひとまずUbuntu 16.04.6で動作確認した
+    * Vivado 2018.3とpetalinux 2018.3をインストールしておく
+        * board_fileやpetalinux BSPを特別に用意する必要はない
+        * vivadoにパスを通しておく
+    * プレビルト入りリファレンスデザインを用意する
+* アーカイブを展開して_create_linux_setup.shを実行する。
+    ```sh
+    $ unzip TE0802-test_board-vivado_2018.3-build_07_20190830103019.zip
+    $ cd test_board
+    $ source _create_linux_setup.sh
 
-### リファレンスデザインをリビルドして動かす
+    ## アクションを聞かれる
+    -- (c)  Go to CMD-File Generation (Manual setup)
+    -- (d)  Go to Documentation (Web Documentation)
+    -- (x)  Exit Batch (nothing is done!)
+    -- (0)  Module selection guide, project creation...
+    -- (1)  Create minimum setup of CMD-Files and exit Batch
+    -- (2)  Create maximum setup of CMD-Files and exit Batch
+    > 0
 
-T.B.D
+    Vivado 2018.3 or SDSoC 2018.3 ?
+      Press '0' for Vivado or '1' for SDSoC:
+    > 0    
+    
+    ## DDR4の構成違い 1: 2cg_s1gb (Samsung) か 2: 2cg_i1gb (ISSI)を聞かれる
+    > ID
+    > 2 
+
+    ## Vivadoのプロジェクトが自動構成される
+    ```
+* 自動生成されたプロジェクトをビルドする (Run Synthesis→Run Implementation→Generate bitstream)
+* SDKプロジェクトを生成する (File→Export Hardware (include bitstream); File→Launch SDK)
 
 ### オリジナルのプロジェクトを作る
 
