@@ -132,6 +132,31 @@ see https://wiki.trenz-electronic.de/display/PD/TE0802+TRM
     ```
 * microSDカードにimages/linux下のBOOT.binとimage.ubをコピーして、ボードの電源を入れる
 
+### リファレンスデザインをリビルドする(2019.2)
+
+* 特殊電子回路で公開されている手続きに従う
+    * http://nahitafu.cocolog-nifty.com/nahitafu/2020/04/post-b40042.html
+* ツールの構成が変わったので注意(VitisはVivadoを包含する形になっており、従来のVivadoにXSDKが付属する形式ではない)
+* リファレンスのアーカイブを解凍して、_create_linux_setup.shを実行する。
+    * アクションに"c"、"max"と指定して、プロジェクト生成用のスクリプトを吐かせる。
+    * linux版は、vivado_create_project_bashmodeなどの生成が行われないので注意(Windows版と挙動が違う)
+       * なお、bashmodeとguimodeの差は、vivadoをキックする際の引数の違いだけなので、手作業でスクリプトを修正できる。
+* 環境に合わせた変更
+    * design_basic_settings.sh: XILINXインストールパスと、Vivadoのバージョンを設定
+    * vivado_create_project_guimode.sh: GUIを立ち上げたくないならば、--gui 1を--gui 0に書き換える
+    * block_design/zusys_bd.tcl:
+        * ツールのバージョンを2019.2に変える。そうしないとバージョンチェックではねられる
+        * zynq_ultra_ps_eのバージョンを3.2から3.3に変える。
+* Vivadoでのビルド
+* プロジェクトのエクスポート→Vitisの立ち上げ（たぶん、helloworldくらいは作っておいた方が良いと思う)
+* petalinuxプロジェクトの立ち上げ～ビルド
+    * ハードウエアの情報がhdfファイルではなく、xsaファイルになった。
+    ```
+    ## コンフィグをこうすればいい？
+    $ petalinux-config --get-hw-description=vitis_workspace/zusys_wrapper/hw
+    ```
+* ビルドしたBOOT.binとimage.ubをmicro SDカードに書く
+
 ### オリジナルのプロジェクトを作る
 
 T.B.D
