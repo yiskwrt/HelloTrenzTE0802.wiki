@@ -29,6 +29,11 @@ see https://wiki.trenz-electronic.de/display/PD/TE0802+TRM
 * USB A - microB (JTAG/UART用)
 * microSDカード
 
+## はまりやすい点
+
+* USB-UART/JTAGは、基板側から給電されている。よって、ACアダプタを外すと、USBシリアルターミナルが落ちてしまう
+* FPGA CONFIG DONE LEDは無い。うっかりFPGAの書き込み忘れが無いように気を付けるべし
+
 ## 公式リソース
 
 * 製品紹介: https://wiki.trenz-electronic.de/display/PD/TE0802+TRM
