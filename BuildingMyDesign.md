@@ -46,3 +46,5 @@
     * ブロックデザインのWrapperを作成する
         * Sources → Design Sources で先ほど作ったblock designを選択。右クリック → Create HDL Wrapper → Let Vivado manage～
 * あとは、SynthesisしてImplしてBitstreamを生成する
+
+![screenshot of new design](images/my_new_design.png)
