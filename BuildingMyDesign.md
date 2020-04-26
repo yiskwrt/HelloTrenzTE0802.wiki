@@ -17,6 +17,7 @@
 * 外部のピンにつなぐには、右クリック→Create Portする。ここで、ポート名をconstraintファイルで定義したものにする。
     * Block Design → Constraints → constrs_1 → _i_io.xdc に書かれている。
         * 例えば、DIPSWはUSER_SW、ボタンはUSER_BTN_{UP, RIGHT, DOWN, LEFT, OK}、LEDはLED 
+    * Board Filesにはポートの定義がないので、AXI GPIOなどをインスタンスしても、run automationで配線されない。手配線必須。 
 * Validate Design (F6) する。問題があったら直す
 * あとは、SynthesisしてImplしてBitstreamを生成する
 
