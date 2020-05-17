@@ -105,6 +105,7 @@
     ``` 
 * ssh越しにpetalinux-configを行う場合、gnome-terminalの引数がどうとかで失敗する場合がある。強制的にxtermを使わせて回避する
     * 参考：http://mickey-happygolucky.hatenablog.com/entry/2019/03/13/082634
+    * petalinux-build -x distcleanすると、再設定しないといけないかもしれない。
    ```
    echo 'OE_TERMINAL = "xterm"' >> build/conf/local.conf
    ```
