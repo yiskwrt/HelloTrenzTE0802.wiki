@@ -103,6 +103,11 @@
     ---
     >   vivado -source ../scripts/script_main.tcl  -mode batch -notrace -tclargs --run 1 --gui 1 --clean 2 --boardpart ${PARTNUMBER}
     ``` 
+* ssh越しにpetalinux-configを行う場合、gnome-terminalの引数がどうとかで失敗する場合がある。強制的にxtermを使わせて回避する
+    * 参考：http://mickey-happygolucky.hatenablog.com/entry/2019/03/13/082634
+   ```
+   echo 'OE_TERMINAL = "xterm"' >> build/conf/local.conf
+   ```
 
 ## リファレンスデザインをリビルドして動かす (パターンB： Vivado 2018.3)
 
